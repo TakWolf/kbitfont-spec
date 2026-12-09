@@ -11,8 +11,7 @@ def main() -> None:
             continue
 
         url = f'https://raw.githubusercontent.com/kreativekorp/bitsnpicas/{sha}/main/java/BitsNPicas/src/com/kreative/bitsnpicas/{file_path.relative_to(src_root_dir)}'.replace('\\', '/')
-        response = httpx.get(url)
-        assert response.is_success and 'text/plain' in response.headers['Content-Type']
+        response = httpx.get(url).raise_for_status()
 
         lines = []
         for line in response.text.splitlines():
