@@ -24,7 +24,7 @@ def main() -> None:
             text = text.replace('InputSource(resCls.getResourceAsStream(dtdName));', 'InputSource(resCls.getResourceAsStream("/" + dtdName));')
 
         file_path.write_text(text, 'utf-8')
-        print(f"Update: '{file_path}'")
+        print(f'Update: {str(file_path)!r}')
 
 
 if __name__ == '__main__':
